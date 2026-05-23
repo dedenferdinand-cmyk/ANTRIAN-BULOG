@@ -191,9 +191,10 @@ export default function App() {
 
         setSupabaseSyncStatus('connected');
 
-        // Setup real-time postgres listener
+        // Setup real-time postgres listener with unique channel ID to avoid room reuse conflict
+        const channelId = `wargaluyu_realtime_sync_${Math.random().toString(36).substring(7)}`;
         activeChannel = (client
-          .channel('public:wargaluyu_app_state') as any)
+          .channel(channelId) as any)
           .on(
             'postgres_changes',
             { event: '*', schema: 'public', table: 'wargaluyu_app_state' },

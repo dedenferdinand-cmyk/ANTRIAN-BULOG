@@ -54,7 +54,10 @@ CREATE TABLE IF NOT EXISTS ${TABLE_NAME} (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 2. Aktifkan fitur Realtime (Penting untuk sinkronisasi antar layar komputer)
+-- 2. Matikan Row Level Security (RLS) agar bebas dibaca/ditulis dari komputer mana saja
+ALTER TABLE ${TABLE_NAME} DISABLE ROW LEVEL SECURITY;
+
+-- 3. Aktifkan fitur Realtime (Penting untuk sinkronisasi antar layar komputer)
 ALTER TABLE ${TABLE_NAME} REPLICA IDENTITY FULL;
 -- Pastikan tabel masuk ke publikasi realtime Supabase Anda:
 ALTER PUBLICATION supabase_realtime ADD TABLE ${TABLE_NAME};`;
