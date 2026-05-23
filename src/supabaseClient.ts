@@ -13,12 +13,14 @@ export const TABLE_NAME = 'wargaluyu_app_state';
 
 // Retrieve credentials safely
 export function getSupabaseConfig(): SupabaseConfig {
-  const url = localStorage.getItem(LOCAL_SUPABASE_URL_KEY) || 
-              (import.meta as any).env.VITE_SUPABASE_URL || 
+  // Clear any old manual local storage configuration to prevent multi-device mismatch
+  localStorage.removeItem(LOCAL_SUPABASE_URL_KEY);
+  localStorage.removeItem(LOCAL_SUPABASE_KEY_KEY);
+
+  const url = (import.meta as any).env.VITE_SUPABASE_URL || 
               'https://cdeawryxbbemigtoqvbj.supabase.co';
               
-  const anonKey = localStorage.getItem(LOCAL_SUPABASE_KEY_KEY) || 
-                  (import.meta as any).env.VITE_SUPABASE_ANON_KEY || 
+  const anonKey = (import.meta as any).env.VITE_SUPABASE_ANON_KEY || 
                   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNkZWF3cnl4YmJlbWlndG9xdmJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1MTA5MzksImV4cCI6MjA5NTA4NjkzOX0.AWtB4vb6dNwVQkGnTpv4asUIsIPFrsFx4_QJAb9e78w';
   
   return {

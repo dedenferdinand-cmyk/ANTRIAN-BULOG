@@ -107,6 +107,20 @@ export default function QueueMonitor({
 
   return (
     <div className="space-y-6">
+      {/* Autoplay Sound Warning Tip */}
+      <motion.div 
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-4 text-xs font-semibold flex items-center justify-between gap-3 shadow-sm"
+      >
+        <div className="flex items-center gap-2">
+          <Volume2 className="w-5 h-5 text-amber-600 shrink-0" />
+          <p className="leading-relaxed">
+            <strong>Petunjuk Suara:</strong> Klik/sentuh area mana saja pada layar Laptop Monitor ini sekali di awal agar browser mengizinkan suara pemanggilan antrean (Voice Call) berbunyi otomatis saat dipanggil dari HP!
+          </p>
+        </div>
+      </motion.div>
+
       {/* Informative Header Grid with staggered entry */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <motion.div 

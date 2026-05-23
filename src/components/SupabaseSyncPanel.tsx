@@ -72,10 +72,10 @@ ALTER PUBLICATION supabase_realtime ADD TABLE ${TABLE_NAME};`;
     <div className="bg-slate-50/50 rounded-2xl p-6 border border-slate-200 space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 gap-2">
         <div>
-          <span className="text-[10px] uppercase font-mono tracking-wider font-bold text-slate-400 block">KONEKTIVITAS TERMIGRASI</span>
+          <span className="text-[10px] uppercase font-mono tracking-wider font-bold text-slate-400 block">KONEKTIVITAS AKTIF</span>
           <h3 className="font-extrabold text-[#0A3D91] text-sm flex items-center gap-2">
             <Database className="w-4 h-4 text-[#0A3D91]" />
-            Status Cloud Database (Supabase)
+            Status Koneksi Database (Supabase)
           </h3>
         </div>
 
@@ -137,7 +137,7 @@ ALTER PUBLICATION supabase_realtime ADD TABLE ${TABLE_NAME};`;
                   ) : (
                     <HardDriveDownload className="w-3 h-3 text-white" />
                   )}
-                  <span>{syncSuccess ? "Data Berhasil Dikirim!" : "Unggah Data Lokal ke Database Cloud"}</span>
+                  <span>{syncSuccess ? "Data Berhasil Dikirim!" : "Unggah Data Lokal ke Supabase"}</span>
                 </button>
               </div>
             ) : (

@@ -580,9 +580,22 @@ export default function App() {
   };
 
   // Play audio announcer for active call again
-  const handleRepeatCall = () => {
+  const handleRepeatCall = async () => {
     if (currentCall) {
+      // Locally speak
       speakQueueNotification(currentCall.ticketNumber);
+      
+      // Update calledAt in state and Supabase so other browsers (like Laptop monitor) speak as well
+      const updated = queueItems.map(item => {
+        if (item.id === currentCall.id) {
+          return {
+            ...item,
+            calledAt: new Date().toISOString()
+          };
+        }
+        return item;
+      });
+      await saveQueue(updated);
     }
   };
 
